@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CommerceFlow.Catalogue.Application</RootNamespace>
+    <Description>Catalogue use cases and ports.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommerceFlow.Catalogue.Domain\CommerceFlow.Catalogue.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

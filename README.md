@@ -4,7 +4,16 @@ CommerceFlow is a single-retailer commerce and fulfilment business. A shopper bu
 
 ## Current phase
 
-Phase 3 — solution architecture. The Phase 1 requirements remain the locked business model. The Phase 2 domain documents remain the domain model, with OD-01 through OD-13 still open. The architecture documents are the accepted technical plan: six services, a database per service, and the sagas hosted in the services that already own the decision. No application code or infrastructure files are part of this phase.
+Phase 4 — implementation. Milestone 0, the repository foundation, is in place. The Phase 1 requirements remain the locked business model. The Phase 2 domain documents remain the domain model, with OD-01 through OD-13 still open. The architecture documents remain the accepted technical plan: six services, a database per service, and the sagas hosted in the services that already own the decision.
+
+Milestone 0 is the solution shape, the package pins, a Catalogue host that exposes health checks only, architecture tests, and CI. Catalogue behaviour, PostgreSQL, and RabbitMQ begin in Milestone 1, after a separate plan.
+
+## Plans
+
+- [Phase 4 roadmap](docs/plans/phase-4-roadmap.md)
+- [Milestone 0 — foundation](docs/plans/milestones/m0-foundation.md)
+- [Engineering conventions](docs/plans/engineering-conventions.md)
+- [Progress](docs/plans/progress.md)
 
 ## Requirements
 
@@ -58,3 +67,15 @@ Phase 3 — solution architecture. The Phase 1 requirements remain the locked bu
 - [Keycloak](docs/adr/0009-keycloak-identity.md)
 - [Observability stack](docs/adr/0010-observability-stack.md)
 - [Local Compose and deferred platform](docs/adr/0011-local-compose-and-deferred-platform.md)
+
+## Build
+
+Prerequisite: the .NET 10 SDK, feature band 10.0.405 (the 10.0.1xx band is the same runtime line). No Docker, database, or broker is required for Milestone 0.
+
+```bash
+dotnet test src/BuildingBlocks/CommerceFlow.BuildingBlocks.sln
+dotnet test src/Catalogue/CommerceFlow.Catalogue.sln
+dotnet test tests/CommerceFlow.ArchitectureTests/CommerceFlow.ArchitectureTests.sln
+```
+
+There is one solution per deployable service. A single solution that referenced every service would make a cross-service project reference look convenient. CI runs the same three commands.

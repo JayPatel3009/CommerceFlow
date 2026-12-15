@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CommerceFlow.Catalogue.Infrastructure</RootNamespace>
+    <Description>Catalogue adapters. Persistence arrives with the first aggregate.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommerceFlow.Catalogue.Application\CommerceFlow.Catalogue.Application.csproj" />
+    <ProjectReference Include="..\CommerceFlow.Catalogue.Domain\CommerceFlow.Catalogue.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
