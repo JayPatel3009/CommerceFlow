@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test building blocks
+        run: dotnet test src/BuildingBlocks/CommerceFlow.BuildingBlocks.sln --configuration Release
+
+      - name: Test Catalogue
+        run: dotnet test src/Catalogue/CommerceFlow.Catalogue.sln --configuration Release
+
+      - name: Test architecture rules
+        run: dotnet test tests/CommerceFlow.ArchitectureTests/CommerceFlow.ArchitectureTests.sln --configuration Release

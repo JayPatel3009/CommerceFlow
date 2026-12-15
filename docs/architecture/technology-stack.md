@@ -73,6 +73,8 @@ The mandatory set is what Phase 4 needs. The deferred set is named so it is not 
 | Rejected | MassTransit 9 and later. The vendor licence is commercial. Version 8 and earlier stay Apache-2.0 and are unsupported under the current agreement. An unsupported or paid bus is the wrong baseline for this project. |
 | Source | [Wolverine licence](https://github.com/JasperFx/wolverine/blob/main/LICENSE). [RabbitMQ transport](https://wolverinefx.net/guide/messaging/transports/rabbitmq/). [Durability and confirms](https://wolverinefx.net/guide/messaging/transports/rabbitmq/performance). [RabbitMQ.Client](https://www.nuget.org/packages/RabbitMQ.Client/). [Client licence](https://www.rabbitmq.com/client-libraries/dotnet). [MassTransit commercial agreement](https://massient.com/license), updated 17 September 2026. |
 
+Re-checked on 15 December 2026 while pinning Milestone 0. `WolverineFx` 7.1.1 was published on 14 December 2026, and the 7.1.0 notes record behaviour changes from 7.0.x. Milestone 0 does not reference Wolverine. The pin remains **7.0.2**. Adopting 7.1.x waits until the first milestone that references it, and that move is recorded in ADR 0005 after those behaviour changes are read. A defect in 7.0.2 still falls back to the 6.68 line, not to an unreviewed 7.1 pin.
+
 ### YARP
 
 | | |
@@ -111,7 +113,7 @@ Grafana's AGPL applies to Grafana. Running the official image locally is accepta
 
 | Piece | Pin | Licence | Why |
 |---|---|---|---|
-| xUnit.net v3 | `xunit.v3` on the 4.0 line. Core extensibility 4.0.3 was published 9 November 2026. | Apache-2.0 | The project standard. Supports .NET 8 and later, so it supports .NET 10. |
+| xUnit.net v3 | `xunit.v3` 4.0.4, the current patch on the 4.0 line when Milestone 0 was pinned. Core extensibility 4.0.3 was the build cited on the original check. | Apache-2.0 | The project standard. Supports .NET 8 and later, so it supports .NET 10. |
 | AwesomeAssertions | 9.6.0, published 20 August 2026 | Apache-2.0 | FluentAssertions 8 and later is under a non-commercial community licence or a paid commercial licence. That is the wrong dependency. AwesomeAssertions is the community fork that kept Apache-2.0. |
 | Testcontainers for .NET | Current stable when the test projects are created | MIT | Real PostgreSQL and RabbitMQ in integration tests. [Licence](https://github.com/testcontainers/testcontainers-dotnet/blob/main/LICENSE). |
 | Architecture tests | Plain xUnit that loads assemblies and fails on forbidden references | Project code | Avoids a third-party rule engine until one is needed. |

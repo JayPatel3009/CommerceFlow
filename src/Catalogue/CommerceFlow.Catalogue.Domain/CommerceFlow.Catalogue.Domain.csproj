@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CommerceFlow.Catalogue.Domain</RootNamespace>
+    <Description>Catalogue aggregates and invariants. No host or persistence framework.</Description>
+  </PropertyGroup>
+
+</Project>

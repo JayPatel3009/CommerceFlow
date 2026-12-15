@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CommerceFlow.BuildingBlocks</RootNamespace>
+    <Description>Types shared by services that contain no commerce rule.</Description>
+  </PropertyGroup>
+
+</Project>

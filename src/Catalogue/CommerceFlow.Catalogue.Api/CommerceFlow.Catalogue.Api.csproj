@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>CommerceFlow.Catalogue.Api</RootNamespace>
+    <Description>Catalogue host. Milestone 0 exposes health checks only.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommerceFlow.Catalogue.Application\CommerceFlow.Catalogue.Application.csproj" />
+    <ProjectReference Include="..\CommerceFlow.Catalogue.Infrastructure\CommerceFlow.Catalogue.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
