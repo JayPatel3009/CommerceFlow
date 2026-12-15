@@ -19,7 +19,7 @@ Phase 1 is unchanged. Where the approved text leaves a real choice, this documen
 | RD-01 | An order exists when authorization succeeds. A declined or unavailable authorization is kept as a payment attempt. A stock rejection creates neither an order nor a payment attempt. |
 | RD-02 | The SKU is the identity of the current list price and of the stock bucket. Catalogue owns the price. Inventory owns the quantities. The order owns the snapshot. |
 | RD-03 | The cart keeps SKU and quantity. Placement reads the current list price and the current standard shipping charge and snapshots them. The shopper confirms those amounts. |
-| RD-04 | Packing is warehouse progress on the shipment. Shopper and support cancellation rights change when picking starts and when dispatch is confirmed. |
+| RD-04 | Packing is warehouse progress on the shipment. Cancellation rights change when picking starts and when capture succeeds, not at pack and not only when handover is later confirmed. |
 | RD-05 | Delivered and lost are the carrier facts that change the business. Other carrier progress is tracking on the shipment. |
 | RD-06 | While capture has failed, dispatch is not confirmed, so support may still cancel, void, and release under BR-18. |
 | RD-07 | Return quantities for a line cannot exceed the delivered quantity. More than one return request is allowed inside the 30-day window. |
@@ -32,6 +32,8 @@ Phase 1 is unchanged. Where the approved text leaves a real choice, this documen
 | RD-14 | There is one current cart per guest session and one current cart per registered customer. |
 
 Wishlist, reviews, coupons, exchanges, promotions, and any price other than the list price stay out of scope.
+
+The RD-04 sentence was aligned on 2026-12-15 with [domain overview](domain-overview.md) and with the policies in Cycle C of this document. Void-style cancellation closes when capture succeeds. Handover confirmation is later. OD-11 stays open.
 
 ## Cycle A — Offer and selection
 
