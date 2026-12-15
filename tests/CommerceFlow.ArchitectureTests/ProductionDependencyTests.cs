@@ -35,10 +35,10 @@ public sealed class ProductionDependencyTests
     public void This_suite_references_every_production_project()
     {
         var production = ProductionProjects()
-            .Select(Path.GetFullPath)
+            .Select(CanonicalPath)
             .ToArray();
         var referenced = ProjectReferences(ArchitectureSuiteProject())
-            .Select(Path.GetFullPath)
+            .Select(CanonicalPath)
             .ToArray();
 
         referenced.Should().BeEquivalentTo(production);
@@ -262,7 +262,7 @@ public sealed class ProductionDependencyTests
     private static string? AreaOf(string projectPath)
     {
         var src = Path.Combine(RepositoryRoot(), "src");
-        var relative = Path.GetRelativePath(src, Path.GetFullPath(projectPath));
+        var relative = Path.GetRelativePath(src, CanonicalPath(projectPath));
         if (relative.StartsWith("..", StringComparison.Ordinal))
         {
             return null;
@@ -291,7 +291,7 @@ public sealed class ProductionDependencyTests
             .Select(include =>
             {
                 include.Should().NotContain("$(", $"{projectPath} uses a relative project reference so this suite can see it");
-                return Path.GetFullPath(Path.Combine(directory, include));
+                return CanonicalPath(Path.Combine(directory, include));
             })
             .ToArray();
     }
@@ -305,6 +305,17 @@ public sealed class ProductionDependencyTests
             .Select(element => element.Attribute("Include")?.Value)
             .OfType<string>()
             .ToArray();
+    }
+
+    /// <summary>
+    /// Resolves a project path from either operating system.
+    /// A csproj stores Windows separators. On Linux <c>\</c> is not a directory separator,
+    /// so <see cref="Path.GetFullPath(string)"/> would leave <c>..</c> in the path.
+    /// </summary>
+    private static string CanonicalPath(string path)
+    {
+        var separatorsNormalized = path.Replace('\\', '/');
+        return Path.GetFullPath(separatorsNormalized);
     }
 
     private static string RepositoryRoot()
