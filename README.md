@@ -4,7 +4,7 @@ CommerceFlow is a single-retailer commerce and fulfilment business. A shopper bu
 
 ## Current phase
 
-Phase 2 — domain discovery. The Phase 1 requirements remain the locked business model. The domain documents are the proposed strategic model: capabilities, bounded contexts, aggregates, and a coarser service cut. Open decisions in the domain overview are not locked. Application code and infrastructure choices come after this model is accepted.
+Phase 3 — solution architecture. The Phase 1 requirements remain the locked business model. The Phase 2 domain documents remain the domain model, with OD-01 through OD-13 still open. The architecture documents are the accepted technical plan: six services, a database per service, and the sagas hosted in the services that already own the decision. No application code or infrastructure files are part of this phase.
 
 ## Requirements
 
@@ -25,3 +25,36 @@ Phase 2 — domain discovery. The Phase 1 requirements remain the locked busines
 - [Context map](docs/domain/context-map.md)
 - [Domain workflows](docs/domain/domain-workflows.md)
 - [Candidate service boundaries](docs/domain/candidate-service-boundaries.md)
+
+## Architecture
+
+- [Architecture overview](docs/architecture/architecture-overview.md)
+- [Quality attributes](docs/architecture/quality-attributes.md)
+- [Service architecture](docs/architecture/service-architecture.md)
+- [Solution structure](docs/architecture/solution-structure.md)
+- [Data architecture](docs/architecture/data-architecture.md)
+- [API architecture](docs/architecture/api-architecture.md)
+- [Messaging architecture](docs/architecture/messaging-architecture.md)
+- [Distributed workflows](docs/architecture/distributed-workflows.md)
+- [Security architecture](docs/architecture/security-architecture.md)
+- [Resilience architecture](docs/architecture/resilience-architecture.md)
+- [Observability architecture](docs/architecture/observability-architecture.md)
+- [Testing architecture](docs/architecture/testing-architecture.md)
+- [Infrastructure architecture](docs/architecture/infrastructure-architecture.md)
+- [Deployment architecture](docs/architecture/deployment-architecture.md)
+- [Technology stack](docs/architecture/technology-stack.md)
+- [Implementation roadmap](docs/architecture/implementation-roadmap.md)
+
+## Decisions
+
+- [Monorepo and one solution per service](docs/adr/0001-monorepo-and-solution-per-service.md)
+- [Six service boundaries](docs/adr/0002-six-service-boundaries.md)
+- [Database per service and schema per module](docs/adr/0003-database-per-service-and-schema-per-module.md)
+- [Synchronous and asynchronous communication](docs/adr/0004-synchronous-versus-asynchronous-communication.md)
+- [Wolverine and RabbitMQ](docs/adr/0005-messaging-wolverine-and-rabbitmq.md)
+- [Outbox and inbox](docs/adr/0006-outbox-and-inbox.md)
+- [Saga ownership](docs/adr/0007-saga-ownership.md)
+- [YARP at the edge](docs/adr/0008-yarp-edge-gateway.md)
+- [Keycloak](docs/adr/0009-keycloak-identity.md)
+- [Observability stack](docs/adr/0010-observability-stack.md)
+- [Local Compose and deferred platform](docs/adr/0011-local-compose-and-deferred-platform.md)
